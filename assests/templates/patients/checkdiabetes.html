@@ -1,0 +1,151 @@
+{% extends 'patients/patientsdesign.html' %}
+{% block userblock %}
+{% load staticfiles %}
+<style>
+
+
+        .upload{
+      margin-left: 292px;
+    border-color: #000000;
+    border-style: groove;
+    margin-top: 0px;
+    position: absolute;
+    height: 508px;
+}
+
+        .upload table{
+         width: 50em;
+    text-align: center;
+    border-collapse: collapse;
+    border-spacing: 1px;
+    background: white;
+}
+
+        .upload table tr th{
+            color:white;
+}
+            .upload table tr th{
+            background: rgb(0, 0, 0);
+    padding: 10px;
+}
+            .upload table tr td{
+            background-color: aliceblue;
+    margin-left: center;
+    padding: 10px 0px;
+    border-radius: 1px;
+}
+            .upload table tr td{
+            border: 1px solid #060606;
+    padding: 10px;
+    background-color: aliceblue;
+}
+            .buttonpost {
+            background-color: black;
+            border: none;
+            color: white;
+            padding: 5px 10px;
+             text-align: center;
+             text-decoration: none;
+            display: inline-block;
+            font-size: 16px;
+             margin: 4px 2px;
+            cursor: pointer;
+            }
+            .log{
+        background-color: black;
+    border: none;
+    font-size: x-large;
+    font-family: inherit;
+    color: #ffffff;
+    width: 173px;
+    height: 42px;
+    margin-left: -44px;
+    margin-top: 38px;
+    position: absolute;
+        }
+        .searchq{
+   margin-top: 131px;
+    margin-left: 0px;
+        }
+
+</style>
+<body>
+<h2 class="w3-jumbo w3-animate-top" style="font-family: sans-serif;margin-left: 510px;color: white;background-color: #007eff;border-style: solid;border-color: #ffffff;width: 364px;height: 36px;margin-top: 21px;">Diabetes Prediction System</h2>
+
+
+<div class="upload">
+<form method="POST" enctype="multipart/form-data">
+
+    {%csrf_token%}
+    <table>
+            <tr>
+                <td style="margin-left: 192px; font-family: cursive;font-size: larger;">Enter your Pregnancies :</td>
+                 <td><input type="number" id="myInput" onkeyup="myFunction()"  name="Numtimesprg" placeholder="Pregnancies " style="margin-left: 8px; font-family: cursive;font-size: larger;"></td>
+            </tr>
+         <tr>
+                <td style="margin-left: 192px; font-family: cursive;font-size: larger;">Enter your Glucose(fasting Level)</td>
+                 <td><input type="number"   name="Glucose" placeholder="Glucose" style="margin-left: 8px; font-family: cursive;font-size: larger;"></td>
+            </tr>
+        <tr>
+                <td style="margin-left: 192px; font-family: cursive;font-size: larger;">Enter your Glucose(2Hrs Post Meal)</td>
+                 <td><input type="number"  name="BloodPressureaftereat" placeholder="Glucose(2Hrs Post Meal)" style="margin-left: 8px; font-family: cursive;font-size: larger;"></td>
+            </tr>
+        <tr>
+                <td style="margin-left: 192px; font-family: cursive;font-size: larger;">Enter your BloodPressure</td>
+                 <td><input type="number"  name="BloodPressure" placeholder="BloodPressure" style="margin-left: 8px; font-family: cursive;font-size: larger;"></td>
+            </tr>
+
+         <tr>
+                <td style="margin-left: 192px; font-family: cursive;font-size: larger;">Enter your SkinThickness Level</td>
+                 <td><input type="number"  name="SkinThickness" placeholder="SkinThickness" style="margin-left: 8px; font-family: cursive;font-size: larger;"></td>
+            </tr>
+         <tr>
+                <td style="margin-left: 192px; font-family: cursive;font-size: larger;">Enter your Insulin </td>
+                 <td><input type="number"  name="Insulin" placeholder="Insulin" style="margin-left: 8px; font-family: cursive;font-size: larger;"></td>
+            </tr>
+         <tr>
+                <td style="margin-left: 192px; font-family: cursive;font-size: larger;">Enter your BMI</td>
+                 <td><input type="text"  name="BMI" placeholder="BMI" style="margin-left: 8px; font-family: cursive;font-size: larger;"></td>
+            </tr>
+         <tr>
+                <td style="margin-left: 192px; font-family: cursive;font-size: larger;">Enter your DiabetesPedigreeFunction</td>
+                 <td><input type="text"  name="DiPedFunc" placeholder="DiPedFunc" style="margin-left: 8px; font-family: cursive;font-size: larger;"></td>
+            </tr>
+         <tr>
+                <td style="margin-left: 192px; font-family: cursive;font-size: larger;">Enter your Age</td>
+                 <td><input type="number"  name="Age" placeholder="Age" style="margin-left: 8px; font-family: cursive;font-size: larger;"></td>
+            </tr>
+         
+
+        <tr>
+            <td style="text-align:center;" colspan="2"><input type="submit" class="log" onclick="myFunction()" name="submit" value="Go" ></td>
+        </tr></table>
+     <div class="searchq">
+            {% for v in objects %}
+        <table id="myTable" >
+
+            <tr>
+                 <th>Glucose</th>
+                <th>BMI</th>
+                <th>Result</th>
+
+
+            </tr>
+
+            <tr>
+                <td>{{v.Glucose}}</td>
+                <td>{{v.BMI}}</td>
+                <td>{{v.Result}}</td>
+
+
+
+
+
+            </tr>
+            {% endfor %}
+        </table></div>
+</form>
+</div>
+</div>
+</body>
+{% endblock %}

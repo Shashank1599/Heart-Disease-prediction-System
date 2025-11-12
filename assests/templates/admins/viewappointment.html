@@ -1,0 +1,95 @@
+{% extends 'admins/admindesign.html' %}
+{% block adminblock %}
+{% load staticfiles %}
+<style>
+
+
+         .viewdetails{
+    position: relative;
+    top: 50px;
+    margin-left: 18px;
+    padding: 13px;
+    width: 1268px;
+    height: 600px;
+    overflow: auto;
+    text-align: center;
+}
+
+
+
+.viewdetails table tr th{
+    color:white;
+}
+.viewdetails table tr th{
+background: #000000;
+    padding: 10px;
+}
+.viewdetails table tr td{
+background-color: white;
+    padding: 10px;
+}
+.viewdetails table tr:hover td{
+background:rgbargb(255, 0, 0);
+}
+
+.viewdetails {
+    top: 0px;
+    height: 387px;
+    overflow: auto;
+    width: 77%;
+    float: left;
+    margin-left: 162px;
+    text-align: center;
+    margin-top: 72px;
+    border-collapse: collapse;
+    border-spacing: 1px;
+    FONT-SIZE: 22PX;
+    padding-bottom: 1px;
+
+}
+
+
+.viewdetails table tr th{
+    color:white;
+}
+.viewdetails table tr td{
+ border: 1px solid #fff;
+    padding: 8px;
+    background-color: #1294bbc9;
+
+ }
+.viewdetails table tr th{
+ padding-top: 12px;
+ padding-bottom: 12px;
+ text-align: center;
+ background-color: #000000  ;
+ color: white;
+
+}.viewdetails table tr:hover td{
+background:rgbargb(255, 0, 0);
+}
+    </style>
+<body>
+<form method="POST">
+<div class="viewdetails" style="overflow: scroll">
+    <table id="feed1" style="font-size:100%; color:white" align="center" >
+
+    <tr>
+        <th>Appointment Date</th>
+        <th>Patients Name</th>
+        <th>Email</th>
+        <th>Message</th>
+    </tr>
+    {% for o in objects %}
+    <tr>
+        <td>{{o.date}}</td>
+        <td>{{o.Name}}</td>
+        <td>{{o.Peopleemail}}</td>
+        <td>{{o.Message}}</td>
+    </tr>
+    {% endfor %}
+</table>
+</div>
+</form>
+</body>
+{% endblock %}

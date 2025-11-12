@@ -1,0 +1,136 @@
+{% extends 'admins/admindesign.html' %}
+{% block adminblock %}
+{% load staticfiles %}
+    <title>Title</title>
+<style>
+ body{
+        background: url({% static 'back1.jpg' %});
+ background-size: cover;
+        }
+
+   #customers{
+       font-family: INITIAL;
+    border-collapse: collapse;
+    border-style: solid;
+    border-radius: 13px;
+    width: 52%;
+    font-size: 25px;
+    color: black;
+    background-color: #21d9f787;
+    margin-left: 342px;
+    margin-top: 46px;
+    position: absolute;
+
+       }
+       #customers td, #customers th{
+       border:1px solid #ddd;
+       padding:8px;
+       }
+
+
+
+       #customers th {
+    padding-top: 12px;
+    padding-bottom: 12px;
+    text-align: center;
+    background-color: black  ;
+    color: white;
+}
+input {
+    -webkit-appearance: textfield;
+    background-color: white;
+    -webkit-rtl-ordering: logical;
+    cursor: text;
+    padding: 0px;
+    border-width: 2px;
+    border-style: inset;
+    border-color: initial;
+    border-image: initial;
+    border-radius:10px;
+    font-family:Abel;
+    font-size:20px;
+        text-align: center;
+}
+.imga{
+background: url(/static/admin.jpeg);
+    background-size: 100% 100%;
+    margin-top: -24px;
+    margin-left: 4px;
+    height: -webkit-fill-available;
+    width: 102%;
+    overflow: auto;
+
+}
+.imgs{
+background: url("{% static 'update.png' %}");
+width:100px:
+height:200px;
+
+
+}
+input[type="submit" i],
+{
+
+
+}
+.log{
+        background-color: #03929e;
+    border: none;
+    color: white;
+    width: 173px;
+    height: 42px;
+    margin-left: 614px;
+    margin-top: 488px;
+    position: absolute;
+        }
+</style>
+<body>
+<h1 class="w3-jumbo w3-animate-top" style="font-family: sans-serif;margin-left: 413px;color: white;background-color: #007eff;border-style: solid;border-color: #ffffff;width: 537px;height: 45px;margin-top: 21px;">Prediction Heart Values</h1>
+<form method="POST">
+    {% csrf_token %}
+
+<div class="space">
+         <div class="imga">
+    <table id="customers">
+
+
+
+        <tr>
+            <td>The score for K Neighbors Classifier:</td>
+            {% for o in objects %}
+            <td><input type="text" name="kneighborstraing" value="{{ o.kneighborstraing }}"></td>
+             {% endfor %}
+        </tr>
+
+        <tr>
+            <td>The score for Decision Tree Classifier:</td>
+            {% for o in objects %}
+            <td><input type="text" name="decisiontree" value="{{ o.decisiontree }}"></td>
+            {% endfor %}
+        </tr>
+
+        <tr>
+
+            <td>The score for Random Forest Classifier:</td>
+            {% for o in objects %}
+            <td><input type="text" name="randomtesting" value="{{ o.randomtesting}}"></td>
+            {% endfor %}
+        </tr>
+
+        <tr>
+            <td>The score for Support Vector Classifier:</td>
+            {% for o in objects %}
+            <td><input type="text" name="svmtrining" value="{{ o.svmtrining }}"></td>
+             {% endfor %}
+        </tr>
+        <tr>
+
+
+
+
+    </table>
+         </div>
+    </div>
+</form>
+</body>
+{% endblock %}

@@ -1,0 +1,129 @@
+{% extends 'admins/admindesign.html' %}
+{% block adminblock %}
+{% load staticfiles %}
+<style>
+.viewdetails{
+    position: relative;
+    top: 50px;
+    margin-left: 18px;
+    padding: 13px;
+    width: 1268px;
+    height: 600px;
+    overflow: auto;
+    text-align: center;
+}
+
+
+
+.viewdetails table tr th{
+    color:white;
+}
+.viewdetails table tr th{
+background: #000000;
+    padding: 10px;
+}
+.viewdetails table tr td{
+background-color: white;
+    padding: 10px;
+}
+.viewdetails table tr:hover td{
+background:rgbargb(255, 0, 0);
+}
+
+.viewdetails {
+    top: -23px;
+    height: 425px;
+    overflow: auto;
+    width: 91%;
+    float: left;
+    margin-left: -73px;
+    text-align: center;
+    margin-top: 77px;
+    border-collapse: collapse;
+    border-spacing: 1px;
+    FONT-SIZE: 22PX;
+
+}
+
+
+.viewdetails table tr th{
+    color:white;
+}
+.viewdetails table tr td{
+ border: 1px solid #fff;
+    padding: 8px;
+    background-color: #1294bbc9;
+
+ }
+.viewdetails table tr th{
+ padding-top: 12px;
+ padding-bottom: 12px;
+ text-align: center;
+ background-color: #000000  ;
+ color: white;
+
+}.viewdetails table tr:hover td{
+background:rgbargb(255, 0, 0);
+}
+
+    </style>
+<body>
+<form method="POST">
+    {% csrf_token %}
+<div class="viewdetails" >
+
+
+
+<table id="myTable" style="font-size:100%; color:white" align="right">
+
+    <tr>
+<th>Age</th>
+<th>Sex</th>
+<th>CP</th>
+<th>Trestbps</th>
+<th>fbs</th>
+<th>Restecg</th>
+<th>Thalach</th>
+<th>Exang</th>
+<th>Oldpeak</th>
+<th>Slope</th>
+<th>ca</th>
+<th>Thal</th>
+<th>num</th>
+    </tr>
+
+    <tr>
+        {% for v in objects %}
+
+
+        <td>{{v.age}}</td>
+        <td>{{v.sex}}</td>
+        <td>{{v.cp}}</td>
+        <td>{{v.trestbps}}</td>
+        <td>{{v.chol}}</td>
+        <td>{{v.fbs}}</td>
+        <td>{{v.restecg}}</td>
+        <td>{{v.thalach }}</td>
+        <td>{{v.oldpeak}}</td>
+        <td>{{v.slope}}</td>
+        <td>{{v.ca}}</td>
+        <td>{{v.thal}}</td>
+        <td>{{v.num}}</td>
+
+
+
+
+
+
+    </tr>
+
+
+    {% endfor %}
+
+</table>
+</div>
+</form>
+
+
+</body>
+{% endblock %}

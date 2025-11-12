@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<title>Home</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+<style>
+body {font-family: "Times New Roman", Georgia, Serif;}
+h1, h2, h3, h4, h5, h6 {
+  font-family: "Playfair Display";
+  letter-spacing: 5px;
+}
+</style>
+<body>
+
+<!-- Navbar (sit on top) -->
+<div class="w3-top">
+  <div class="w3-bar w3-white w3-padding w3-card" style="letter-spacing:4px;">
+    <a href="#home" class="w3-bar-item w3-button">Prediction of Heart Disease Using Machine Learning</a>
+    <!-- Right-sided navbar links. Hide them on small screens -->
+    <div class="w3-right w3-hide-small">
+      <a href="#about" class="w3-bar-item w3-button">About</a>
+      <a href="#menu" class="w3-bar-item w3-button">Menu</a>
+      <a href="#contact" class="w3-bar-item w3-button">Contact</a>
+      <a href="http://127.0.0.1:8000/patientslogin" class="w3-bar-item w3-button">Login</a>
+    </div>
+  </div>
+</div>
+
+<!-- Header -->
+<header class="w3-display-container w3-content w3-wide" style="max-width:1600px;min-width:500px" id="home">
+  <img class="w3-image" src="/static/bg-banner.jpg" alt="Hamburger Catering" width="1600" height="800">
+  <div class="w3-display-bottomleft w3-padding-large w3-opacity">
+    <h1 class="w3-xxlarge">Heart Disease Prediction System</h1>
+  </div>
+</header>
+
+<!-- Page content -->
+<div class="w3-content" style="max-width:1100px">
+
+  <!-- About Section -->
+  <div class="w3-row w3-padding-64" id="about">
+    <div class="w3-col m6 w3-padding-large w3-hide-small">
+     <img src="/static/home1.jpg" class="w3-round w3-image w3-opacity-min" alt="Table Setting" width="600" height="750">
+    </div>
+
+    <div class="w3-col m6 w3-padding-large">
+      <h1 class="w3-center">Abstract</h1><br>
+      <p class="w3-large">with the rampant increase in the heart stroke rates at juvenile ages, we need to put a system in place to be able to detect the symptoms of a heart stroke at an early stage and thus prevent it. It is impractical for a common man to frequently undergo costly tests like the ECG and thus there needs to be a system in place which is handy and at the same time reliable, in predicting the chances of a heart disease. Thus we propose to develop an application which can predict the vulnerability of a heart disease given basic symptoms like age, sex, pulse rate etc. The machine learning algorithm neural networks has proven to be the most accurate and reliable algorithm and hence used in the proposed system.   </p>
+      <p class="w3-large w3-text-grey w3-hide-medium">Image result for cardiovascular disease in india 2018
+Wealthier and more urbanised states in India deal with higher risk of heart disease, said a June 2018 study by the PHFI and the Harvard T H Chan School of Public Health. Cardiac risk increased with increase in wealth, particularly in rural areas, this study found.</p>
+    </div>
+  </div>
+
+  <hr>
+
+  <!-- Menu Section -->
+  <div class="w3-row w3-padding-64" id="menu">
+    <div class="w3-col l6 w3-padding-large">
+      <h1 class="w3-center">Heart Disease & Clinical Nutrition</h1><br>
+      <h4>Summary</h4>
+      <p class="w3-text-grey">UT Southwestern Medical Center’s specialized clinical nutritionists help patients prevent, manage, and treat cardiovascular disease with a proper diet. Our clinical nutritionists help patients identify areas in which to improve their diets, work with them to develop sustainable dietary plans, and teach them how to choose and prepare more heart-healthy foods. Diets such as the DASH and Mediterranean diets have been found to significantly reduce blood pressure, heart attacks, strokes, and death from heart disease. The DASH diet emphasizes eating lots of fruits and vegetables, low-fat dairy products, and an ounce of lightly salted or unsalted nuts daily. The Mediterranean diet focuses on monounsaturated fats and certain fish. At UT Southwestern’s Preventive Cardiology Clinic, patients meet at least once with our clinical nutritionists to establish specific dietary recommendations for improving cardiovascular health.</p><br>
+
+
+    </div>
+
+    <div class="w3-col l6 w3-padding-large">
+      <img src="/static/home2.png" class="w3-round w3-image w3-opacity-min" alt="Menu" style="width:100%">
+    </div>
+  </div>
+
+  <hr>
+
+  <!-- Contact Section -->
+  <div class="w3-container w3-padding-64" id="contact">
+    <h1>Contact</h1><br>
+    <h2>Having Any Query! Or Book an appointment</h2><br>
+    <p class="w3-text-blue-grey w3-large"><b>Hostital Service, Address: No.110, Anna Salai, Guindy, Opp ITC Grand Chola Hotel, Chennai, Tamil Nadu 600032 Hours:Open 24 hours</b></p>
+    <p>You can also contact us by Phone: 044 4216 2003 or email diabetes@predicting.com, or you can send us a message here:</p>
+    <form method="post">
+      {% csrf_token %}
+      <p><input class="w3-input w3-padding-16" type="text" placeholder="Patient's Name"  name="Name" ></p>
+      <p><input class="w3-input w3-padding-16" type="email" placeholder="Email"  name="Peopleemail"></p>
+      <p><input class="w3-input w3-padding-16" type="datetime-local" placeholder="Date and time"  name="date" value="2017-11-16T20:00"></p>
+      <p><input class="w3-input w3-padding-16" type="text" placeholder="Message \ Special requirements"  name="Message"></p>
+      <p><button class="w3-button w3-light-grey w3-section" type="submit">SEND MESSAGE</button></p>
+    </form>
+  </div>
+
+<!-- End page content -->
+</div>
+
+<!-- Footer -->
+<footer class="w3-center w3-light-grey w3-padding-32">
+  <p>Powered by <a href="http://127.0.0.1:8000/" title="W3.CSS" target="_blank" class="w3-hover-text-green">www.Predictiondiabetes.com </a></p>
+</footer>
+
+</body>
+</html>

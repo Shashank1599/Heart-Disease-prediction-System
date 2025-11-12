@@ -1,0 +1,136 @@
+{% extends 'admins/admindesign.html' %}
+{% block adminblock %}
+{% load staticfiles %}
+<style>
+
+
+        .upload{
+       top: 223px;
+    margin-left: 21px;
+    padding: 30px;
+    width: 900px;
+    height: 371px;
+    margin-top: -37px;
+}
+
+        .upload table{
+            width: 35em;
+    text-align: center;
+    //: ;
+    border-collapse: collapse;
+    border-spacing: 42px;
+    background: rgba(0, 0, 0, 0.24);
+}
+
+        .upload table tr th{
+            color:white;
+}
+            .upload table tr th{
+            background:rgb(1, 176, 135);
+            padding:10px;
+}
+            .upload table tr td{
+                    margin-left: center;
+    padding: 16px 20px;
+    border-radius: 91px;
+}
+            .upload table tr:hover td{
+            background:rgba(237, 236, 234);
+}
+            .buttonpost {
+            background-color: #007eff;
+            border: none;
+            color: white;
+            padding: 5px 10px;
+             text-align: center;
+             text-decoration: none;
+            display: inline-block;
+            font-size: 16px;
+             margin: 4px 2px;
+            cursor: pointer;
+            }
+
+</style>
+<body>
+<h2 class="w3-jumbo w3-animate-top" style="margin-top: 125px;font-family: sans-serif;margin-left: 534px;color: white;background-color: #007eff;border-style: solid;border-color: #ffffff;width: 242px;height: 33px;margin-top: 11px;">Upload Training data</h2>
+<div class="upload">
+<form method="POST" enctype="multipart/form-data">
+
+    {%csrf_token%}
+    <table align="right" style="color:black">
+
+         <tr>
+            <td style="color:black;" ><b>Age:</b></td>
+            <td><input type="number"  name="age"  placeholder="age"></td>
+        </tr>
+
+         <tr>
+            <td style="color:black;" ><b>sex:</b></td>
+            <td><input type="number"  name="sex"  placeholder="Male=1, Female=0"></td>
+        </tr>
+
+         <tr>
+            <td style="color:black;" ><b>cp:</b></td>
+            <td><input type="number"  name="cp"  placeholder="cp"></td>
+        </tr>
+         <tr>
+            <td style="color:black;" ><b>Trestbps:</b></td>
+            <td><input type="number"  name="trestbps"  placeholder="trestbps"></td>
+        </tr>
+        <tr>
+            <td style="color:black;" ><b>Chol:</b></td>
+            <td><input type="number"  name="chol"  placeholder="chol"></td>
+        </tr>
+        <tr>
+            <td style="color:black;" ><b>fbs:</b></td>
+            <td><input type="number"  name="fbs"  placeholder="fbs"></td>
+        </tr>
+        <tr>
+            <td style="color:black;" ><b>Restecg:</b></td>
+            <td><input type="number"  name="restecg"  placeholder="restecg"></td>
+        </tr>
+        <tr>
+            <td style="color:black;" ><b>thalach :</b></td>
+            <td><input type="number"  name="thalach"  placeholder="Age"></td>
+        </tr>
+        <tr>
+            <td style="color:black;" ><b>exang:</b></td>
+            <td><input type="number"  name="exang"  placeholder="exang"></td>
+        </tr>
+        <tr>
+            <td style="color:black;" ><b>oldpeak:</b></td>
+            <td><input type="text"  name="oldpeak"  placeholder="oldpeak"></td>
+        </tr>
+        <tr>
+            <td style="color:black;" ><b>slope:</b></td>
+            <td><input type="number"  name="slope"  placeholder="slope"></td>
+        </tr>
+        <tr>
+            <td style="color:black;" ><b>ca:</b></td>
+            <td><input type="number"  name="ca"  placeholder="ca"></td>
+        </tr>
+        <tr>
+            <td style="color:black;" ><b>thal:</b></td>
+            <td><input type="number"  name="thal"  placeholder="thal"></td>
+        </tr>
+        <tr>
+            <td style="color:black;" ><b>num:</b></td>
+            <td><input type="number"  name="num"  placeholder="num"></td>
+        </tr>
+
+
+
+         <tr>
+            <td style="text-align:center;" colspan="2"><input type="submit" class="buttonpost" name="submit"  value="Upload"></td>
+        </tr>
+
+
+
+
+
+</table>
+</form>
+</div>
+</body>
+
+{% endblock %}
